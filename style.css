@@ -1,0 +1,186 @@
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#eef2f7;
+color:#222;
+}
+
+header{
+background:#1f4e79;
+color:white;
+text-align:center;
+padding:30px 20px;
+}
+
+header h1{
+margin:0;
+font-size:32px;
+}
+
+header p{
+margin:10px 0 0;
+font-size:16px;
+}
+
+main{
+max-width:1200px;
+margin:30px auto;
+padding:0 20px;
+}
+
+.layout{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:25px;
+align-items:start;
+}
+
+.content,
+.playlist,
+.quiz-section{
+background:white;
+border-radius:10px;
+padding:20px;
+box-shadow:0 2px 12px rgba(0,0,0,0.08);
+}
+
+.content h2{
+margin-top:0;
+color:#1f4e79;
+}
+
+.video-container{
+position:relative;
+width:100%;
+padding-bottom:56.25%;
+background:#000;
+border-radius:8px;
+overflow:hidden;
+}
+
+.video-container iframe{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+border:0;
+}
+
+.controls{
+display:flex;
+gap:12px;
+margin:18px 0;
+}
+
+.controls button{
+background:#1f4e79;
+color:white;
+font-weight:bold;
+}
+
+.playlist h2,
+.quiz-section h2{
+margin-top:0;
+color:#1f4e79;
+}
+
+.playlist button{
+text-align:left;
+background:#e5edf5;
+color:#222;
+}
+
+.active-lesson{
+background:#1f4e79 !important;
+color:white !important;
+font-weight:bold;
+}
+
+.question{
+border-top:1px solid #ddd;
+padding-top:16px;
+margin-top:16px;
+}
+
+.question:first-child{
+border-top:none;
+margin-top:0;
+padding-top:0;
+}
+
+.question p{
+font-weight:bold;
+line-height:1.4;
+}
+
+button{
+display:block;
+width:100%;
+border:none;
+border-radius:6px;
+padding:12px;
+margin:8px 0;
+cursor:pointer;
+font-size:15px;
+transition:0.2s;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+button:disabled{
+cursor:not-allowed;
+opacity:0.95;
+}
+
+.correct{
+background:#1f9d55 !important;
+color:white;
+}
+
+.wrong{
+background:#d93025 !important;
+color:white;
+}
+
+.feedback{
+display:block;
+margin-top:10px;
+font-weight:bold;
+}
+
+.feedback-correct{
+color:#1f9d55;
+}
+
+.feedback-wrong{
+color:#d93025;
+}
+
+footer{
+text-align:center;
+background:#222;
+color:white;
+padding:18px;
+margin-top:30px;
+}
+
+@media(max-width:850px){
+.layout{
+grid-template-columns:1fr;
+}
+
+header h1{
+font-size:25px;
+}
+
+.controls{
+flex-direction:column;
+}
+}

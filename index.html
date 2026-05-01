@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plataforma de Informática Básica</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>Plataforma de Informática Básica</h1>
+<p>Projeto educacional online alinhado ao ODS 4 - Educação de Qualidade</p>
+</header>
+
+<main>
+<section class="layout">
+
+<section class="content">
+<h2 id="lesson-title"></h2>
+
+<div class="video-container">
+<iframe id="video" src="" allowfullscreen></iframe>
+</div>
+
+<div class="controls">
+<button onclick="previousLesson()">Anterior</button>
+<button onclick="nextLesson()">Próximo</button>
+</div>
+
+<section class="quiz-section">
+<h2>Questionário da Aula</h2>
+<div id="quiz"></div>
+</section>
+</section>
+
+<aside class="playlist">
+<h2>Playlist de Aulas</h2>
+<div id="playlist"></div>
+</aside>
+
+</section>
+</main>
+
+<footer>
+<p>Plataforma desenvolvida para apoio ao aprendizado de informática básica</p>
+</footer>
+
+<script>
+const lessons = [
+{
+title:"Aula 1 - Informática Básica",
+video:"0Pp8fkGAB2M",
+questions:[
+{question:"Qual é o objetivo da informática básica?",options:["Aprender o uso essencial do computador","Aprender apenas programação avançada","Estudar somente redes sociais","Aprender manutenção de veículos"],answer:0},
+{question:"Qual equipamento é usado para digitar informações?",options:["Teclado","Monitor","Caixa de som","Impressora"],answer:0},
+{question:"Por que a informática é importante?",options:["Facilita atividades pessoais, acadêmicas e profissionais","Serve apenas para jogos","Substitui totalmente os estudos","Não possui utilidade prática"],answer:0}
+]
+},
+{
+title:"Aula 2 - Introdução ao Computador",
+video:"Mbkrr_vhE4Q",
+questions:[
+{question:"O computador é utilizado principalmente para:",options:["Processar informações e executar tarefas","Aquecer alimentos","Produzir energia elétrica","Substituir o monitor"],answer:0},
+{question:"Qual item faz parte de um computador?",options:["Gabinete","Geladeira","Fogão","Controle remoto"],answer:0},
+{question:"O computador pode ser usado para estudar online?",options:["Sim","Não","Apenas sem internet","Somente para jogos"],answer:0}
+]
+},
+{
+title:"Aula 3 - Primeiros Passos no Computador",
+video:"pJ98yuH7rtw",
+questions:[
+{question:"Antes de usar o computador, é necessário:",options:["Ligá-lo corretamente","Formatar o sistema sempre","Remover o teclado","Desconectar o monitor"],answer:0},
+{question:"A área inicial do sistema geralmente apresenta:",options:["Ícones e atalhos","Apenas cabos","Somente números","Peças internas"],answer:0},
+{question:"Aprender os primeiros passos ajuda o usuário a:",options:["Usar o computador com mais autonomia","Evitar qualquer uso da internet","Apagar arquivos automaticamente","Trocar peças internas"],answer:0}
+]
+},
+{
+title:"Aula 4 - Uso do Mouse",
+video:"QhyctQ-poG0",
+questions:[
+{question:"A principal função do mouse é:",options:["Controlar o cursor na tela","Digitar textos","Armazenar documentos","Emitir som"],answer:0},
+{question:"O duplo clique geralmente serve para:",options:["Abrir arquivos ou programas","Desligar o computador","Apagar o teclado","Aumentar a memória"],answer:0},
+{question:"A ação de clicar, segurar e mover é chamada de:",options:["Arrastar","Formatar","Reiniciar","Imprimir"],answer:0}
+]
+},
+{
+title:"Aula 5 - Teclado Básico",
+video:"Pk9RKJh_ZNk",
+questions:[
+{question:"O teclado é usado para:",options:["Inserir textos e comandos","Mostrar imagens","Controlar o som externo","Armazenar arquivos"],answer:0},
+{question:"A tecla espaço serve para:",options:["Separar palavras","Apagar tudo","Desligar o computador","Abrir a internet"],answer:0},
+{question:"A tecla Enter costuma ser usada para:",options:["Confirmar comandos ou mudar de linha","Aumentar o brilho","Excluir programas","Fechar o monitor"],answer:0}
+]
+},
+{
+title:"Aula 6 - Teclas Importantes",
+video:"J_qW4UQbnFI",
+questions:[
+{question:"A tecla Shift pode ser usada para:",options:["Digitar letras maiúsculas","Apagar o sistema","Desligar o computador","Abrir o gabinete"],answer:0},
+{question:"A tecla Ctrl é muito utilizada em:",options:["Atalhos de teclado","Conexões elétricas","Impressão automática","Controle de energia"],answer:0},
+{question:"Um exemplo de atalho comum é:",options:["Ctrl + C para copiar","Ctrl + Mouse para ligar","Enter + Monitor para imprimir","Alt + Cabo para salvar"],answer:0}
+]
+},
+{
+title:"Aula 7 - Partes do Computador",
+video:"yAfR9q9RNB8",
+questions:[
+{question:"Hardware é:",options:["A parte física do computador","Um programa instalado","Uma página da internet","Um arquivo de texto"],answer:0},
+{question:"O monitor é um dispositivo de:",options:["Saída","Entrada","Armazenamento","Rede"],answer:0},
+{question:"O mouse é considerado um dispositivo de:",options:["Entrada","Saída","Memória","Processamento"],answer:0}
+]
+},
+{
+title:"Aula 8 - Curso Básico de Informática",
+video:"XZhv5eOBzg4",
+questions:[
+{question:"Um curso básico de informática é indicado para:",options:["Iniciantes","Apenas técnicos avançados","Somente programadores","Somente engenheiros"],answer:0},
+{question:"O aprendizado online permite:",options:["Estudar de forma remota","Estudar apenas presencialmente","Usar o computador sem energia","Evitar qualquer tecnologia"],answer:0},
+{question:"A informática básica contribui para:",options:["Inclusão digital","Exclusão do conhecimento","Dificuldade no acesso à informação","Uso limitado da tecnologia"],answer:0}
+]
+},
+{
+title:"Aula 9 - Aula Geral de Informática",
+video:"b5Nabri4gug",
+questions:[
+{question:"A informática pode ajudar em:",options:["Estudos, trabalho e comunicação","Somente jogos","Apenas televisão","Somente aparelhos domésticos"],answer:0},
+{question:"A tecnologia é importante porque:",options:["Facilita o acesso à informação","Impede o aprendizado","Dificulta a comunicação","Substitui todo esforço humano"],answer:0},
+{question:"O conhecimento básico em informática ajuda a:",options:["Utilizar melhor ferramentas digitais","Evitar computadores","Desligar redes de internet","Eliminar arquivos automaticamente"],answer:0}
+]
+},
+{
+title:"Aula 10 - Uso do Computador",
+video:"caWox-WVT54",
+questions:[
+{question:"O computador pode ser usado para:",options:["Estudar, trabalhar e acessar informações","Somente assistir televisão","Apenas carregar celular","Apenas imprimir"],answer:0},
+{question:"A internet ajuda no aprendizado porque:",options:["Disponibiliza conteúdos educacionais","Bloqueia informações","Remove programas","Desliga o computador"],answer:0},
+{question:"Uma plataforma educacional online permite:",options:["Acesso remoto ao conteúdo","Uso apenas dentro da escola","Acesso sem computador ou celular","Aprendizado sem interação"],answer:0}
+]
+}
+];
+
+let currentLesson = 0;
+
+function loadLesson(index){
+currentLesson = index;
+const lesson = lessons[index];
+document.getElementById("lesson-title").innerText = lesson.title;
+document.getElementById("video").src = "https://www.youtube.com/embed/" + lesson.video;
+renderPlaylist();
+renderQuiz();
+}
+
+function renderPlaylist(){
+const playlist = document.getElementById("playlist");
+playlist.innerHTML = "";
+lessons.forEach((lesson,index)=>{
+const button = document.createElement("button");
+button.innerText = lesson.title;
+button.className = index === currentLesson ? "active-lesson" : "";
+button.onclick = () => loadLesson(index);
+playlist.appendChild(button);
+});
+}
+
+function renderQuiz(){
+const quiz = document.getElementById("quiz");
+quiz.innerHTML = "";
+lessons[currentLesson].questions.forEach((item,index)=>{
+const questionBox = document.createElement("div");
+questionBox.className = "question";
+
+const questionTitle = document.createElement("p");
+questionTitle.innerText = (index + 1) + ". " + item.question;
+questionBox.appendChild(questionTitle);
+
+item.options.forEach((option,optionIndex)=>{
+const button = document.createElement("button");
+button.innerText = option;
+button.onclick = () => checkAnswer(button, questionBox, optionIndex, item.answer);
+questionBox.appendChild(button);
+});
+
+const feedback = document.createElement("span");
+feedback.className = "feedback";
+questionBox.appendChild(feedback);
+
+quiz.appendChild(questionBox);
+});
+}
+
+function checkAnswer(button, questionBox, selected, correct){
+const buttons = questionBox.querySelectorAll("button");
+const feedback = questionBox.querySelector(".feedback");
+
+buttons.forEach((btn,index)=>{
+btn.disabled = true;
+if(index === correct){
+btn.classList.add("correct");
+}
+});
+
+if(selected === correct){
+button.classList.add("correct");
+feedback.innerText = "Resposta correta.";
+feedback.className = "feedback feedback-correct";
+}else{
+button.classList.add("wrong");
+feedback.innerText = "Resposta incorreta. A alternativa correta foi destacada em verde.";
+feedback.className = "feedback feedback-wrong";
+}
+}
+
+function nextLesson(){
+if(currentLesson < lessons.length - 1){
+loadLesson(currentLesson + 1);
+}
+}
+
+function previousLesson(){
+if(currentLesson > 0){
+loadLesson(currentLesson - 1);
+}
+}
+
+loadLesson(0);
+</script>
+
+</body>
+</html>
